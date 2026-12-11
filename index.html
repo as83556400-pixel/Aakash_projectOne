@@ -1,17 +1,208 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Recipe Finder</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+    
+    <nav class="navbar bg-dark" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Recipe Finder</a>
 
-    <h1>Recipe Finder</h1>
-    <p>Discover your favourite recipes.</p>
+            <div>
+                <a href="index.html" class="btn btn-outline-light">Home</a>
+                <a href="about.html" class="btn btn-outline-light">About</a>
+                <button id="darkModeBtn" class="btn btn-light">Dark Mode</button>
+            </div>
+        </div>
+    </nav>
 
+    <!-- Main Container -->
+    <main class="container mt-4">
+
+        <!-- Heading -->
+        <h1 class="text-center">Recipe Finder</h1>
+
+        <p class="text-center">
+            Discover your favourite recipes
+        </p>
+
+        <!-- Search Form -->
+        <form id="searchForm" class="d-flex gap-2 mb-4">
+
+            <input
+                type="search"
+                id="searchInput"
+                class="form-control"
+                placeholder="Search recipes..."
+                aria-label="Search recipes"
+            >
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+        </form>
+
+        <!-- Difficulty Filters -->
+        <div class="text-center mb-4">
+
+            <button id="allBtn" class="btn btn-primary">
+                All
+            </button>
+
+            <button id="easyBtn" class="btn btn-success">
+                Easy
+            </button>
+
+            <button id="mediumBtn" class="btn btn-warning">
+                Medium
+            </button>
+
+        </div>
+
+        <!-- Loading Message -->
+        <p id="loadingMessage" class="text-center d-none">
+            Loading...
+        </p>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="alert alert-danger d-none">
+            Unable to load recipes.
+        </div>
+
+        <!-- Recipe Cards -->
+        <h2 class="mb-3">Explore Recipes</h2>
+
+        <div id="recipeContainer" class="row g-3">
+
+            <!-- Recipe cards will be generated using JavaScript -->
+
+        </div>
+
+        <!-- Recipe Details -->
+        <section id="recipeDetails" class="mt-4 d-none">
+
+            <h2>Recipe Details</h2>
+
+            <div id="recipeDetailsContent"></div>
+
+        </section>
+
+        <hr>
+
+        <!-- Favourites Section -->
+        <section class="mt-4">
+
+            <h2>
+                My Favourites
+                (<span id="favouriteCount">0</span>)
+            </h2>
+
+            <p id="averageRating">Average Rating: N/A</p>
+
+            <p id="savedMessage" class="alert alert-success d-none">
+                Saved!
+            </p>
+
+            <div id="favouritesContainer">
+                <p>No favourites added yet.</p>
+            </div>
+
+        </section>
+
+        <hr>
+
+        <!-- Suggest Recipe Form -->
+        <section class="mt-4 mb-5">
+
+            <h2>Suggest a Recipe</h2>
+
+            <form id="suggestForm">
+
+                <div class="mb-3">
+                    <label for="recipeName" class="form-label">
+                        Recipe Name
+                    </label>
+
+                    <input type="text" id="recipeName"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="cuisine" class="form-label">
+                        Cuisine
+                    </label>
+
+                    <input type="text" id="cuisine"
+                        class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="ingredients" class="form-label">
+                        Ingredients
+                    </label>
+
+                    <textarea id="ingredients"
+                        class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="instructions" class="form-label">
+                        Cooking Instructions
+                    </label>
+
+                    <textarea id="instructions"
+                        class="form-control" rows="3" required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Add Recipe
+                </button>
+
+                <button type="button" id="editBtn"
+                    class="btn btn-warning">
+                    Edit
+                </button>
+
+                <button type="button" id="deleteBtn"
+                    class="btn btn-danger">
+                    Delete
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3">
+
+        <p class="mb-0">Recipe Finder | Aakash Sharma</p>
+
+        <small>The Adaptiv School - Project One</small>
+
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    
     <script src="app.js"></script>
+
 </body>
+
 </html>

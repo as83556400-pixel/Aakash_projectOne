@@ -8,3 +8,26 @@ body {
 h1 {
     color: green;
 }
+
+body.dark {
+    background-color: #121212;
+    color: white;
+}
+
+body.dark .card {
+    background-color: #242424;
+    color: white;
+    border-color: #444;
+}
+
+body.dark .form-control {
+    background-color: #242424;
+    color: white;
+    border-color: #555;
+}
+
+body.dark .form-control::placeholder {
+    color: #aaa;
+}
+
+

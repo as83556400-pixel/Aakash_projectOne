@@ -75,6 +75,6 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
 
-    console.log(`Server running at http://localhost:${PORT}`);
+    console.log(`Server running at http://localhost:3000`);
 
 });
